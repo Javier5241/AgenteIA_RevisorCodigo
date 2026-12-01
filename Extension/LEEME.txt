@@ -1,0 +1,17 @@
+AGENTE DE SEGURIDAD (extension de Chrome / Edge)
+
+Instalar:
+1. Descomprime esta carpeta.
+2. En Chrome abre chrome://extensions (en Edge: edge://extensions).
+3. Activa "Modo de desarrollador" (arriba a la derecha).
+4. Pulsa "Cargar descomprimida" y elige esta carpeta.
+5. Pulsa el icono de la extension (el puzzle de la barra > fijar) para abrir el agente.
+
+Usar:
+- Arrastra ficheros o carpetas a la zona punteada. Para comprobar un .env, arrastra tambien el .gitignore.
+- Con Ollama en marcha puedes marcar "Analizar tambien con IA". Sin Ollama, solo se usan las reglas de secretos.
+- "Descargar informe" guarda el resultado en un .md.
+
+Si Ollama da error 403:
+  setx OLLAMA_ORIGINS "chrome-extension://*"
+  y reinicia Ollama (salir desde el icono de la bandeja y volver a abrirlo).

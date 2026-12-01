@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente de seguridad</title>
+<style>
+  :root { --bg:#fff; --fg:#1f2328; --muted:#656d76; --card:#f6f8fa; --line:#d0d7de; --accent:#0969da;
+          --crit:#cf222e; --alta:#bc4c00; --media:#9a6700; --baja:#656d76; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0d1117; --fg:#e6edf3; --muted:#8b949e; --card:#161b22; --line:#30363d; --accent:#4493f8;
+            --crit:#ff7b72; --alta:#ffa657; --media:#e3b341; --baja:#8b949e; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .muted { color: var(--muted); }
+  .bar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:16px 0; padding:12px;
+         background:var(--card); border:1px solid var(--line); border-radius:8px; }
+  select, button { font:inherit; color:var(--fg); background:var(--bg); border:1px solid var(--line);
+                   border-radius:6px; padding:6px 10px; }
+  button { cursor:pointer; } button:hover { border-color:var(--accent); }
+  #zone { border:2px dashed var(--line); border-radius:12px; padding:48px 16px; text-align:center;
+          background:var(--card); transition: border-color .15s, background .15s; }
+  #zone.over { border-color:var(--accent); background:color-mix(in srgb, var(--accent) 10%, var(--card)); }
+  #zone p { margin:6px 0; } #zone .big { font-size:18px; font-weight:600; }
+  .row { display:flex; gap:8px; justify-content:center; margin-top:14px; }
+  #status { margin:16px 0 8px; min-height:1.5em; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 16px; }
+  .chip { padding:2px 10px; border-radius:999px; border:1px solid var(--line); font-size:13px; }
+  .file { border:1px solid var(--line); border-radius:8px; margin:12px 0; overflow:hidden; }
+  .file h3 { margin:0; padding:8px 12px; font-size:14px; background:var(--card); border-bottom:1px solid var(--line);
+             font-family: ui-monospace, Consolas, monospace; word-break:break-all; }
+  .f { padding:10px 12px; border-top:1px solid var(--line); } .f:first-of-type { border-top:0; }
+  .sev { font-size:12px; font-weight:700; text-transform:uppercase; margin-right:6px; }
+  .sev.critico { color:var(--crit); } .sev.alta { color:var(--alta); } .sev.media { color:var(--media); } .sev.baja { color:var(--baja); }
+  .tag { font-size:12px; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 5px; margin-left:6px; }
+  code { font-family: ui-monospace, Consolas, monospace; background:var(--card); padding:1px 5px; border-radius:4px; }
+  .f p { margin:4px 0 0; } .hint { font-size:13px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Agente de seguridad</h1>
+  <div class="muted">Detecta credenciales escritas en el código y otras vulnerabilidades. Todo se analiza en tu ordenador.</div>
+
+  <div class="bar">
+    <label><input type="checkbox" id="useai" checked> Analizar también con IA (Ollama)</label>
+    <label>Modelo: <select id="model"></select></label>
+    <button id="reload" type="button">Actualizar modelos</button>
+    <span id="ollama" class="muted hint"></span>
+  </div>
+
+  <div id="zone">
+    <p class="big">Arrastra aquí ficheros o carpetas</p>
+    <p class="muted">Código, configuración, <code>.env</code>, <code>.gitignore</code>… Se ignoran carpetas como .git y node_modules.</p>
+    <div class="row">
+      <button id="bfiles" type="button">Elegir ficheros</button>
+      <button id="bdir" type="button">Elegir carpeta</button>
+    </div>
+    <input type="file" id="pick" multiple class="hidden">
+    <input type="file" id="pickdir" webkitdirectory class="hidden">
+  </div>
+
+  <div id="status" class="muted"></div>
+  <div id="summary" class="chips"></div>
+  <div id="res"></div>
+  <div class="row hidden" id="actions">
+    <button id="download" type="button">Descargar informe (.md)</button>
+    <button id="clear" type="button">Limpiar</button>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

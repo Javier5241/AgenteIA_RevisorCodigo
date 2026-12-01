@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Agente de seguridad (Ollama)",
+  "version": "1.0.0",
+  "description": "Arrastra ficheros de código y detecta credenciales escritas en el código y otras vulnerabilidades con Ollama en local.",
+  "action": { "default_title": "Abrir el agente de seguridad" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["declarativeNetRequest"],
+  "host_permissions": ["http://localhost:11434/*", "http://127.0.0.1:11434/*"],
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "ollama", "enabled": true, "path": "rules.json" }]
+  },
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" }
+}
